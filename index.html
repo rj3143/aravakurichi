@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLA Elangovan | Aravakurichi | DMK</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#ffffff;
+      color:#111;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --dmk-red:#b30000;
+      --dmk-black:#0b0b0b;
+      --dmk-gray:#f2f2f2;
+      --white:#ffffff;
+      --shadow:0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    /* TOP BAR */
+    .topbar{
+      background:linear-gradient(90deg,var(--dmk-black),var(--dmk-red));
+      color:white;
+      padding:10px 15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      font-size:14px;
+    }
+
+    .lang-btn{
+      background:white;
+      border:none;
+      padding:8px 18px;
+      font-weight:800;
+      cursor:pointer;
+      border-radius:6px;
+      transition:0.3s;
+      color:var(--dmk-black);
+    }
+
+    .lang-btn:hover{
+      background:var(--dmk-red);
+      color:white;
+    }
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:0;
+      z-index:999;
+      background:white;
+      box-shadow:0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 20px;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-area img{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      border:4px solid var(--dmk-red);
+      object-fit:cover;
+    }
+
+    .logo-area h2{
+      font-size:20px;
+      color:var(--dmk-red);
+      line-height:1.2;
+      font-weight:900;
+    }
+
+    .logo-area small{
+      display:block;
+      color:#333;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      font-weight:800;
+      color:#111;
+      padding:8px 12px;
+      border-radius:6px;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    nav ul li a:hover{
+      background:var(--dmk-red);
+      color:white;
+    }
+
+    /* HERO */
+    .hero{
+      width:100%;
+      height:88vh;
+      background:linear-gradient(rgba(0,0,0,0.65), rgba(179,0,0,0.65)),
+      url("https://i.ibb.co/gLycL5gJ/1001111456.jpg") center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:20px;
+    }
+
+    .hero-content{
+      text-align:center;
+      color:white;
+      max-width:900px;
+    }
+
+    .hero-content h1{
+      font-size:52px;
+      font-weight:900;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.6);
+      margin-bottom:10px;
+    }
+
+    .hero-content h3{
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:15px;
+      color:#ffd2d2;
+    }
+
+    .hero-content p{
+      font-size:17px;
+      line-height:1.7;
+      max-width:780px;
+      margin:auto;
+    }
+
+    .hero-buttons{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 28px;
+      border-radius:30px;
+      border:none;
+      font-weight:900;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.3s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn-red{
+      background:var(--dmk-red);
+      color:white;
+    }
+
+    .btn-red:hover{
+      background:white;
+      color:var(--dmk-red);
+    }
+
+    .btn-black{
+      background:var(--dmk-black);
+      color:white;
+    }
+
+    .btn-black:hover{
+      background:white;
+      color:var(--dmk-black);
+    }
+
+    /* SECTION */
+    section{
+      padding:65px 20px;
+    }
+
+    .container{
+      max-width:1150px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .section-title h2{
+      font-size:36px;
+      color:var(--dmk-red);
+      font-weight:900;
+    }
+
+    .section-title p{
+      margin-top:10px;
+      font-size:16px;
+      color:#555;
+      max-width:850px;
+      margin-left:auto;
+      margin-right:auto;
+      line-height:1.7;
+    }
+
+    /* ABOUT */
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
+    }
+
+    .about-grid img{
+      width:100%;
+      border-radius:16px;
+      border:6px solid var(--dmk-red);
+      box-shadow:var(--shadow);
+    }
+
+    .about-grid h3{
+      font-size:28px;
+      margin-bottom:12px;
+      font-weight:900;
+      color:var(--dmk-black);
+    }
+
+    .about-grid p{
+      font-size:16px;
+      line-height:1.9;
+      color:#444;
+      margin-bottom:12px;
+    }
+
+    .quote-box{
+      background:linear-gradient(90deg,var(--dmk-black),var(--dmk-red));
+      color:white;
+      padding:18px;
+      border-radius:14px;
+      font-weight:900;
+      box-shadow:var(--shadow);
+      margin-top:18px;
+      font-size:15px;
+    }
+
+    /* CARDS */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:16px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      border-top:7px solid var(--dmk-red);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card h3{
+      font-size:20px;
+      font-weight:900;
+      color:var(--dmk-red);
+      margin-bottom:10px;
+    }
+
+    .card p{
+      font-size:15px;
+      line-height:1.7;
+      color:#444;
+    }
+
+    /* GALLERY */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+
+    .gallery-grid img{
+      width:100%;
+      border-radius:15px;
+      border:5px solid var(--dmk-black);
+      box-shadow:var(--shadow);
+      transition:0.3s;
+      object-fit:cover;
+      height:260px;
+    }
+
+    .gallery-grid img:hover{
+      transform:scale(1.03);
+      border-color:var(--dmk-red);
+    }
+
+    /* CONTACT */
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    form{
+      background:white;
+      padding:25px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      border-top:7px solid var(--dmk-black);
+    }
+
+    form input, form textarea{
+      width:100%;
+      padding:12px;
+      margin-bottom:12px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:15px;
+    }
+
+    form textarea{
+      height:120px;
+      resize:none;
+    }
+
+    form button{
+      width:100%;
+      background:var(--dmk-red);
+      color:white;
+      padding:12px;
+      border:none;
+      font-weight:900;
+      font-size:16px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    form button:hover{
+      background:var(--dmk-black);
+    }
+
+    .contact-info{
+      background:linear-gradient(180deg,var(--dmk-black),var(--dmk-red));
+      color:white;
+      padding:25px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+    }
+
+    .contact-info h3{
+      font-size:22px;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    .contact-info p{
+      font-size:15px;
+      line-height:1.8;
+      margin-bottom:12px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:var(--dmk-black);
+      color:white;
+      padding:25px;
+      text-align:center;
+      font-size:14px;
+      border-top:6px solid var(--dmk-red);
+    }
+
+    /* WHATSAPP */
+    .whatsapp{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      color:white;
+      padding:14px 18px;
+      border-radius:50px;
+      font-weight:900;
+      text-decoration:none;
+      box-shadow:var(--shadow);
+      z-index:999;
+      transition:0.3s;
+    }
+
+    .whatsapp:hover{
+      transform:scale(1.06);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:850px){
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+      .hero-content h1{
+        font-size:38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span id="topText">Welcome to the Official Website of Aravakurichi MLA Thiru. Elangovan</span>
+    <button class="lang-btn" onclick="toggleLanguage()">தமிழ் / English</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="navbar">
+      <div class="logo-area">
+        <img src="https://i.ibb.co/Wv4tdx7f/1001111453.jpg" alt="Elangovan">
+        <div>
+          <h2 id="nameTitle">Thiru. Elangovan</h2>
+          <small id="designationTitle">MLA - Aravakurichi Constituency | DMK</small>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home" id="navHome">Home</a></li>
+          <li><a href="#about" id="navAbout">About</a></li>
+          <li><a href="#vision" id="navVision">Vision</a></li>
+          <li><a href="#works" id="navWorks">Public Works</a></li>
+          <li><a href="#gallery" id="navGallery">Gallery</a></li>
+          <li><a href="#news" id="navNews">News</a></li>
+          <li><a href="#contact" id="navContact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 id="heroName">THIRU. ELANGOVAN</h1>
+      <h3 id="heroRole">Member of Legislative Assembly - Aravakurichi | Dravida Munnetra Kazhagam</h3>
+      <p id="heroText">
+        A dedicated people's representative committed to social justice, inclusive development, and the welfare of every citizen.
+        Working continuously to strengthen Aravakurichi constituency through development projects, welfare schemes, and public support.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-red" id="btnKnow">Know More</a>
+        <a href="#contact" class="btn btn-black" id="btnContact">Meet MLA</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="aboutTitle">About MLA Elangovan</h2>
+        <p id="aboutDesc">
+          Thiru. Elangovan is the elected MLA of Aravakurichi constituency representing Dravida Munnetra Kazhagam (DMK). 
+          He is widely respected for his accessibility, dedication, and commitment towards public welfare.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <img src="https://i.ibb.co/VWb81GXw/1001111461.jpg" alt="Elangovan Photo">
+
+        <div>
+          <h3 id="aboutHeading">A Strong Voice for Aravakurichi</h3>
+
+          <p id="aboutPara1">
+            Thiru. Elangovan is a committed public servant and a true follower of Dravidian ideology.
+            He works continuously to strengthen the welfare of farmers, youth, women, workers, and the underprivileged.
+          </p>
+
+          <p id="aboutPara2">
+            Under the guidance of DMK leadership, his focus remains on improving infrastructure, education, healthcare, water resources, 
+            employment opportunities, and ensuring proper implementation of government welfare schemes.
+          </p>
+
+          <p id="aboutPara3">
+            He believes that politics must be a platform for service and development. His office remains open to all citizens, 
+            ensuring grievance redressal and immediate public support whenever required.
+          </p>
+
+          <div class="quote-box" id="aboutQuote">
+            “My duty is to work for every family in Aravakurichi with equality, justice, and development.”
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision" style="background:var(--dmk-gray);">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="visionTitle">Vision & Mission</h2>
+        <p id="visionDesc">
+          Development with Social Justice is the foundation of DMK. MLA Elangovan is committed to inclusive growth and people's welfare.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="vision1Title">Vision</h3>
+          <p id="vision1Text">
+            To make Aravakurichi a model constituency by strengthening roads, drinking water, education, healthcare, and livelihood opportunities.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="vision2Title">Mission</h3>
+          <p id="vision2Text">
+            To ensure that every welfare scheme of the Tamil Nadu Government reaches the deserving people without delay or discrimination.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="vision3Title">People-Centered Governance</h3>
+          <p id="vision3Text">
+            To maintain transparency, accessibility, and accountability while addressing public grievances and constituency development.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="vision4Title">Social Justice</h3>
+          <p id="vision4Text">
+            To uphold equality, protect the rights of marginalized communities, and strengthen the Dravidian values of justice and dignity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="worksTitle">Public Welfare & Development Works</h2>
+        <p id="worksDesc">
+          MLA Elangovan is continuously involved in constituency development, grievance redressal, and welfare support programs.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="work1Title">Infrastructure Development</h3>
+          <p id="work1Text">
+            Road development, drainage improvement, street lighting projects, and connectivity enhancement across villages and town areas.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work2Title">Water & Irrigation Projects</h3>
+          <p id="work2Text">
+            Strengthening drinking water supply, borewell support, lake restoration, and irrigation improvement for farmers.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work3Title">Education Support</h3>
+          <p id="work3Text">
+            Support for school infrastructure, student welfare, scholarship guidance, and ensuring quality education for every child.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work4Title">Healthcare Services</h3>
+          <p id="work4Text">
+            Organizing medical camps, improving government hospital facilities, ambulance access, and health awareness programs.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work5Title">Farmer Welfare</h3>
+          <p id="work5Text">
+            Continuous support to farmers through government schemes, crop insurance guidance, subsidy awareness, and irrigation solutions.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work6Title">Women & Youth Empowerment</h3>
+          <p id="work6Text">
+            Strengthening self-help groups, employment guidance, skill training awareness, and youth career support initiatives.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work7Title">Public Grievance Redressal</h3>
+          <p id="work7Text">
+            Daily grievance meeting programs, petition collection, and helping citizens solve government process issues effectively.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="work8Title">DMK Welfare Schemes Awareness</h3>
+          <p id="work8Text">
+            Ensuring that Kalaignar welfare schemes, women benefits, and Tamil Nadu Government programs reach every eligible family.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" style="background:var(--dmk-gray);">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="newsTitle">News & Updates</h2>
+        <p id="newsDesc">
+          Latest constituency activities, public welfare programs, and development updates from Aravakurichi.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="news1Title">Constituency Review Meeting</h3>
+          <p id="news1Text">
+            A district-level review meeting was conducted to monitor ongoing development projects and speed up public welfare works.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="news2Title">Public Petition Camp</h3>
+          <p id="news2Text">
+            Public grievance camp conducted to collect petitions and ensure immediate action through government departments.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="news3Title">Village Development Plan</h3>
+          <p id="news3Text">
+            Special development planning initiated for improving water supply, road infrastructure, and public service access in rural areas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="galleryTitle">Gallery</h2>
+        <p id="galleryDesc">
+          Glimpses of public meetings, development works, welfare activities, and constituency engagement.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="https://i.ibb.co/Wv4tdx7f/1001111453.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/VWb81GXw/1001111461.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/LzvKP6wY/1001111466.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/gLycL5gJ/1001111456.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/mrttnMnL/IMG-20260218-WA0000.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/HLLGMzqV/IMG-20260218-WA0001.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/ZRGgt7Wg/IMG-20260218-WA0003.jpg" alt="Elangovan">
+        <img src="https://i.ibb.co/5h6xCG98/IMG-20260218-WA0002.jpg" alt="Elangovan">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--dmk-gray);">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="contactTitle">Contact MLA Office</h2>
+        <p id="contactDesc">
+          Contact for public welfare support, constituency grievance requests, development suggestions, and DMK party engagement.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form onsubmit="sendWhatsApp(); return false;">
+          <input type="text" id="cname" placeholder="Your Name" required>
+          <input type="text" id="cphone" placeholder="Mobile Number" required>
+          <textarea id="cmessage" placeholder="Your Message / Petition Details" required></textarea>
+          <button type="submit" id="contactBtn">Send Message via WhatsApp</button>
+        </form>
+
+        <div class="contact-info">
+          <h3 id="officeTitle">Office Address</h3>
+          <p id="officeText">
+            MLA Office, Aravakurichi Constituency,<br>
+            Karur District, Tamil Nadu.
+          </p>
+
+          <h3 id="supportTitle">Public Support</h3>
+          <p id="supportText">
+            This website is created to connect directly with people. Every citizen can submit petitions, complaints, and welfare needs.
+            Our team will coordinate and assist you at the earliest.
+          </p>
+
+          <h3 id="joinTitle">DMK Party Service</h3>
+          <p id="joinText">
+            Join hands with DMK to strengthen social justice and development. Volunteer in constituency activities and welfare programs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p id="footerText">
+      © 2026 Thiru. Elangovan | MLA - Aravakurichi Constituency | DMK | All Rights Reserved.
+    </p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="whatsapp" href="https://wa.me/919994149666" target="_blank">
+    WhatsApp
+  </a>
+
+  <script>
+    let isTamil = false;
+
+    function toggleLanguage(){
+      isTamil = !isTamil;
+
+      if(isTamil){
+
+        document.getElementById("topText").innerText="அரவக்குறிச்சி தொகுதி சட்டமன்ற உறுப்பினர் திரு. இளங்கோவன் அவர்களின் அதிகாரப்பூர்வ இணையதளத்திற்கு வரவேற்கிறோம்";
+
+        document.getElementById("nameTitle").innerText="திரு. இளங்கோவன்";
+        document.getElementById("designationTitle").innerText="சட்டமன்ற உறுப்பினர் - அரவக்குறிச்சி | திராவிட முன்னேற்ற கழகம்";
+
+        document.getElementById("navHome").innerText="முகப்பு";
+        document.getElementById("navAbout").innerText="அறிமுகம்";
+        document.getElementById("navVision").innerText="நோக்கம்";
+        document.getElementById("navWorks").innerText="சேவைகள்";
+        document.getElementById("navGallery").innerText="படங்கள்";
+        document.getElementById("navNews").innerText="செய்திகள்";
+        document.getElementById("navContact").innerText="தொடர்பு";
+
+        document.getElementById("heroName").innerText="திரு. இளங்கோவன்";
+        document.getElementById("heroRole").innerText="சட்டமன்ற உறுப்பினர் - அரவக்குறிச்சி | திராவிட முன்னேற்ற கழகம்";
+        document.getElementById("heroText").innerText="சமூக நீதி, சமத்துவம் மற்றும் மக்களின் நலன் ஆகியவற்றை முன்னிறுத்தி செயல்படும் மக்கள் பிரதிநிதி. அரவக்குறிச்சி தொகுதியின் வளர்ச்சிக்காக தொடர்ந்து உழைக்கும் தலைவர்.";
+
+        document.getElementById("btnKnow").innerText="மேலும் அறிய";
+        document.getElementById("btnContact").innerText="MLA-வை தொடர்பு கொள்ள";
+
+        document.getElementById("aboutTitle").innerText="திரு. இளங்கோவன் பற்றி";
+        document.getElementById("aboutDesc").innerText="திராவிட முன்னேற்ற கழகத்தின் சார்பில் அரவக்குறிச்சி தொகுதி சட்டமன்ற உறுப்பினராக தேர்ந்தெடுக்கப்பட்டவர். மக்களின் நலனுக்காக முழுமையாக அர்ப்பணித்த தலைவராக விளங்குகிறார்.";
+
+        document.getElementById("aboutHeading").innerText="அரவக்குறிச்சி மக்களின் வலிமையான குரல்";
+        document.getElementById("aboutPara1").innerText="திரு. இளங்கோவன் அவர்கள் திராவிட இயக்க கொள்கைகளைப் பின்பற்றி மக்களின் சேவைக்காக செயல்படும் மக்கள் பிரதிநிதி.";
+        document.getElementById("aboutPara2").innerText="சாலை வசதி, குடிநீர் திட்டம், கல்வி முன்னேற்றம், மருத்துவ வசதி, வேலைவாய்ப்பு மற்றும் அரசு நலத் திட்டங்கள் அனைத்தும் மக்களுக்கு சென்றடைய உறுதியாக செயல்படுகிறார்.";
+        document.getElementById("aboutPara3").innerText="அரசியல் என்பது சேவையின் பாதை என்ற எண்ணத்துடன் மக்களின் குறைகளை கேட்டு தீர்வு காணும் பணியில் தினமும் ஈடுபடுகிறார்.";
+        document.getElementById("aboutQuote").innerText="“அரவக்குறிச்சி மக்களின் நலனுக்காக சமத்துவமும் நீதியும் வளர்ச்சியும் எனது இலக்கு.”";
+
+        document.getElementById("visionTitle").innerText="நோக்கும் இலக்கும்";
+        document.getElementById("visionDesc").innerText="DMK-வின் அடிப்படை கொள்கையான சமூக நீதியுடன் கூடிய வளர்ச்சியை உருவாக்குவதே முக்கிய நோக்கம்.";
+
+        document.getElementById("vision1Title").innerText="நோக்கம்";
+        document.getElementById("vision1Text").innerText="அரவக்குறிச்சி தொகுதியை ஒரு மாதிரி தொகுதியாக மாற்ற சாலை, குடிநீர், கல்வி, மருத்துவம் மற்றும் வேலைவாய்ப்பை வலுப்படுத்துதல்.";
+
+        document.getElementById("vision2Title").innerText="இலக்கு";
+        document.getElementById("vision2Text").innerText="தமிழ்நாடு அரசு வழங்கும் அனைத்து நலத் திட்டங்களும் தகுதியான மக்களுக்கு எந்தவித தாமதமும் இல்லாமல் சென்றடைய உறுதி செய்தல்.";
+
+        document.getElementById("vision3Title").innerText="மக்கள் மைய நிர்வாகம்";
+        document.getElementById("vision3Text").innerText="வெளிப்படை, அணுகத்தக்க மற்றும் பொறுப்புள்ள நிர்வாகத்தை உறுதி செய்து மக்களின் குறைகளை தீர்க்கும் நடவடிக்கை.";
+
+        document.getElementById("vision4Title").innerText="சமூக நீதி";
+        document.getElementById("vision4Text").innerText="ஒடுக்கப்பட்ட சமூகங்களின் உரிமைகளை பாதுகாத்து சமத்துவத்தை உறுதி செய்து திராவிட கொள்கைகளை வலுப்படுத்துதல்.";
+
+        document.getElementById("worksTitle").innerText="மக்கள் நலன் & வளர்ச்சி பணிகள்";
+        document.getElementById("worksDesc").innerText="அரவக்குறிச்சி தொகுதியில் வளர்ச்சி திட்டங்கள், மக்கள் குறை தீர்ப்பு மற்றும் அரசு நல உதவிகள் தொடர்ந்து நடைபெறுகின்றன.";
+
+        document.getElementById("work1Title").innerText="அடித்தள வசதி மேம்பாடு";
+        document.getElementById("work1Text").innerText="சாலை அமைப்பு, வடிகால் வசதி, தெருவிளக்கு மற்றும் கிராம இணைப்புகளை மேம்படுத்தும் திட்டங்கள்.";
+
+        document.getElementById("work2Title").innerText="குடிநீர் & பாசன திட்டங்கள்";
+        document.getElementById("work2Text").innerText="குடிநீர் விநியோகம், ஏரி சீரமைப்பு, பாசன வசதி மற்றும் விவசாயிகளுக்கான நீர் திட்டங்கள்.";
+
+        document.getElementById("work3Title").innerText="கல்வி உதவி";
+        document.getElementById("work3Text").innerText="பள்ளி கட்டமைப்பு மேம்பாடு, மாணவர் நல உதவி, கல்வி உதவித்தொகை வழிகாட்டுதல்.";
+
+        document.getElementById("work4Title").innerText="மருத்துவ சேவைகள்";
+        document.getElementById("work4Text").innerText="இலவச மருத்துவ முகாம்கள், அரசு மருத்துவமனை வசதி மேம்பாடு மற்றும் சுகாதார விழிப்புணர்வு.";
+
+        document.getElementById("work5Title").innerText="விவசாயிகள் நலன்";
+        document.getElementById("work5Text").innerText="விவசாயிகளுக்கான மானியம், பயிர் காப்பீடு வழிகாட்டுதல் மற்றும் அரசு திட்டங்களை பெற்றுத் தருதல்.";
+
+        document.getElementById("work6Title").innerText="பெண்கள் & இளைஞர் மேம்பாடு";
+        document.getElementById("work6Text").innerText="பெண்கள் சுய உதவி குழுக்கள் மேம்பாடு, வேலைவாய்ப்பு விழிப்புணர்வு மற்றும் திறன் பயிற்சி வழிகாட்டுதல்.";
+
+        document.getElementById("work7Title").innerText="மக்கள் குறை தீர்ப்பு";
+        document.getElementById("work7Text").innerText="மக்கள் மனுக்கள் பெற்றுக் கொண்டு அரசு துறைகளின் மூலம் விரைவான தீர்வு பெற நடவடிக்கை.";
+
+        document.getElementById("work8Title").innerText="DMK அரசு நலத் திட்டங்கள்";
+        document.getElementById("work8Text").innerText="கலைஞர் நலத் திட்டங்கள், பெண்கள் நல உதவிகள் உள்ளிட்ட அனைத்து திட்டங்களும் மக்களுக்கு சென்றடைய உதவுதல்.";
+
+        document.getElementById("newsTitle").innerText="செய்திகள் & அறிவிப்புகள்";
+        document.getElementById("newsDesc").innerText="தொகுதியில் நடைபெறும் புதிய செயல்பாடுகள் மற்றும் வளர்ச்சி பணிகளின் தகவல்கள்.";
+
+        document.getElementById("news1Title").innerText="வளர்ச்சி பணிகள் ஆய்வு கூட்டம்";
+        document.getElementById("news1Text").innerText="தொகுதியில் நடைபெறும் வளர்ச்சி பணிகளை விரைவுபடுத்த ஆய்வு கூட்டம் நடத்தப்பட்டது.";
+
+        document.getElementById("news2Title").innerText="மக்கள் மனு முகாம்";
+        document.getElementById("news2Text").innerText="மக்களின் குறைகளை கேட்டு மனுக்கள் பெற்று அரசு துறைகளுக்கு அனுப்பும் முகாம் நடைபெற்றது.";
+
+        document.getElementById("news3Title").innerText="கிராம வளர்ச்சி திட்டம்";
+        document.getElementById("news3Text").innerText="கிராமப்புற பகுதிகளில் குடிநீர், சாலை மற்றும் அரசு சேவைகள் மேம்படுத்தும் திட்டம் தொடங்கப்பட்டது.";
+
+        document.getElementById("galleryTitle").innerText="படத் தொகுப்பு";
+        document.getElementById("galleryDesc").innerText="மக்கள் சந்திப்பு, கூட்டங்கள் மற்றும் வளர்ச்சி பணிகளின் புகைப்படங்கள்.";
+
+        document.getElementById("contactTitle").innerText="MLA அலுவலக தொடர்பு";
+        document.getElementById("contactDesc").innerText="மக்கள் நல உதவி, மனுக்கள், வளர்ச்சி பரிந்துரை மற்றும் கட்சி பணிகள் தொடர்பாக எங்களை அணுகலாம்.";
+
+        document.getElementById("contactBtn").innerText="WhatsApp மூலம் அனுப்பவும்";
+
+        document.getElementById("officeTitle").innerText="அலுவலக முகவரி";
+        document.getElementById("officeText").innerText="MLA அலுவலகம், அரவக்குறிச்சி தொகுதி,\nகரூர் மாவட்டம், தமிழ்நாடு.";
+
+        document.getElementById("supportTitle").innerText="மக்கள் உதவி";
+        document.getElementById("supportText").innerText="இந்த இணையதளம் மக்கள் நேரடியாக தொடர்பு கொள்ள உருவாக்கப்பட்டுள்ளது. உங்கள் குறைகள், மனுக்கள் மற்றும் தேவைகள் உடனடியாக கவனிக்கப்படும்.";
+
+        document.getElementById("joinTitle").innerText="DMK சேவையில் இணைவோம்";
+        document.getElementById("joinText").innerText="சமூக நீதி மற்றும் வளர்ச்சியை வலுப்படுத்த DMK இயக்கத்தில் இணைந்து சேவையில் பங்கெடுக்கலாம்.";
+
+        document.getElementById("footerText").innerText="© 2026 திரு. இளங்கோவன் | சட்டமன்ற உறுப்பினர் - அரவக்குறிச்சி | DMK | அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.";
+
+      }else{
+        location.reload();
+      }
+    }
+
+    function sendWhatsApp(){
+      let name = document.getElementById("cname").value;
+      let phone = document.getElementById("cphone").value;
+      let message = document.getElementById("cmessage").value;
+
+      let fullMessage = `Name: ${name}%0APhone: ${phone}%0AMessage: ${message}`;
+      
+      // CHANGE NUMBER HERE
+      let whatsappNumber = "919994149666";
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${fullMessage}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
